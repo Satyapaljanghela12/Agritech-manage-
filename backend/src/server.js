@@ -22,13 +22,21 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    process.env.FRONTEND_URL,
-  ].filter(Boolean),
+const allowedOrigins = [
+  'https://farmagrid.in',
+  'https://www.farmagrid.in',
+  'https://agritech-frontend-psi3.onrender.com',
+  'http://localhost:5173',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+const corsOptions = {
+  origin: [...new Set(allowedOrigins)],
   credentials: true,
-}));
+};
+
+// Registered before all routes; the cors package also answers OPTIONS preflights
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

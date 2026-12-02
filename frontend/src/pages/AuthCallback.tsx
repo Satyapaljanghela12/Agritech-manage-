@@ -1,16 +1,19 @@
 import { useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
 
 export const AuthCallback = () => {
-  const { signIn } = useAuth();
-
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
+    const error = params.get('error');
 
     if (token) {
       localStorage.setItem('token', token);
       window.location.href = '/';
+    } else if (error) {
+      console.error('Google OAuth error:', error);
+      window.location.href = '/auth?error=' + error;
+    } else {
+      window.location.href = '/auth?error=unknown';
     }
   }, []);
 
