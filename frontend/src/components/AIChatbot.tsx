@@ -124,16 +124,17 @@ export const AIChatbot = () => {
           'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           messages: [
             {
               role: 'system',
-              content: 'You are AgriAssist, an expert AI farming assistant built into FarmGrid. Help farmers with crop management, pest control, soil health, irrigation, weather advice, financial planning, and equipment maintenance. Keep answers practical, concise, and relevant to agriculture. When referencing app features, mention the relevant section (Crops Management, Inventory, Financial Tracking, Tools, Weather, etc.).',
+              content: 'You are AgriAssist, an expert AI farming assistant built into FarmGrid. Help farmers with crop management, pest control, soil health, irrigation, weather advice, financial planning, and equipment maintenance. Keep answers practical, concise, and relevant to agriculture. When referencing app features, mention the relevant section (Crops Management, Inventory, Financial Tracking, Tools, Weather, etc.). Format answers as short paragraphs, numbered lists, or bullet lists with **bold** for emphasis. Never use tables, headings, or HTML.',
             },
             { role: 'user', content: userMessage },
           ],
-          max_tokens: 500,
+          max_tokens: 1024,
           temperature: 0.7,
+          reasoning_effort: 'low',
         }),
       });
       const data = await res.json();
@@ -190,8 +191,9 @@ export const AIChatbot = () => {
         content: responseText,
         timestamp: new Date(),
       }]);
-    } catch {
-      // Silently fall back to keyword responses
+    } catch (err) {
+      // Fall back to keyword responses, but log the cause so failures are visible
+      console.error('AgriAssist AI request failed:', err);
       setMessages((prev) => [...prev, {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
