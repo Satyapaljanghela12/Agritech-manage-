@@ -14,6 +14,7 @@ import { FinancialTracking } from './pages/FinancialTracking';
 import { Notifications } from './pages/Notifications';
 import { Profile } from './pages/Profile';
 import { WeatherPage } from './pages/WeatherPage';
+import { FarmerGroups } from './pages/FarmerGroups';
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -77,6 +78,8 @@ function AppContent() {
         return <Profile />;
       case 'weather':
         return <WeatherPage />;
+      case 'groups':
+        return <FarmerGroups />;
       default:
         return <Dashboard onNavigate={setCurrentPage} />;
     }

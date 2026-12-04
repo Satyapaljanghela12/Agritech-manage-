@@ -88,6 +88,44 @@ export interface FinancialRecord {
   updatedAt: string;
 }
 
+export interface GroupMember {
+  _id: string;
+  fullName: string;
+  farmName?: string;
+  location?: string;
+  avatarUrl?: string;
+}
+
+export interface Group {
+  _id: string;
+  name: string;
+  description?: string;
+  createdBy: { _id: string; fullName: string } | string;
+  members: (GroupMember | string)[];
+  memberCount: number;
+  hasRequested?: boolean;
+  pendingRequestCount?: number;
+  lastMessageAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GroupJoinRequest {
+  user: GroupMember;
+  requestedAt: string;
+}
+
+export type GroupMessageType = 'message' | 'idea' | 'goal';
+
+export interface GroupMessage {
+  _id: string;
+  groupId: string;
+  sender: { _id: string; fullName: string; avatarUrl?: string };
+  content: string;
+  type: GroupMessageType;
+  createdAt: string;
+}
+
 export interface Notification {
   _id: string;
   userId: string;

@@ -245,4 +245,116 @@ export const api = {
     });
     return handleResponse(res);
   },
+
+  // Farmer Groups
+  getMyGroups: async () => {
+    const res = await fetch(`${API_URL}/groups`, {
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  discoverGroups: async (search = '') => {
+    const query = search ? `?search=${encodeURIComponent(search)}` : '';
+    const res = await fetch(`${API_URL}/groups/discover${query}`, {
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  createGroup: async (data: { name: string; description?: string }) => {
+    const res = await fetch(`${API_URL}/groups`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(data),
+    });
+    return handleResponse(res);
+  },
+
+  getGroup: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}`, {
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  requestToJoinGroup: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}/join`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  cancelJoinRequest: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}/join`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  getJoinRequests: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}/requests`, {
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  approveJoinRequest: async (groupId: string, userId: string) => {
+    const res = await fetch(`${API_URL}/groups/${groupId}/requests/${userId}/approve`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  rejectJoinRequest: async (groupId: string, userId: string) => {
+    const res = await fetch(`${API_URL}/groups/${groupId}/requests/${userId}/reject`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  leaveGroup: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}/leave`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  deleteGroup: async (id: string) => {
+    const res = await fetch(`${API_URL}/groups/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  getGroupMessages: async (id: string, after?: string) => {
+    const query = after ? `?after=${encodeURIComponent(after)}` : '';
+    const res = await fetch(`${API_URL}/groups/${id}/messages${query}`, {
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
+
+  sendGroupMessage: async (id: string, content: string, type: 'message' | 'idea' | 'goal' = 'message') => {
+    const res = await fetch(`${API_URL}/groups/${id}/messages`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ content, type }),
+    });
+    return handleResponse(res);
+  },
+
+  deleteGroupMessage: async (groupId: string, messageId: string) => {
+    const res = await fetch(`${API_URL}/groups/${groupId}/messages/${messageId}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return handleResponse(res);
+  },
 };

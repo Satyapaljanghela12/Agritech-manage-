@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   CloudSun,
+  Users,
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -32,6 +33,7 @@ const navItems = [
   { id: 'finance', label: 'Finance', icon: DollarSign },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'weather', label: 'Weather', icon: CloudSun },
+  { id: 'groups', label: 'Farmer Groups', icon: Users },
 ];
 
 export const Layout = ({ children, currentPage, onNavigate }: LayoutProps) => {

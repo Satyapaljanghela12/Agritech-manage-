@@ -15,6 +15,7 @@ import inventoryRoutes from './routes/inventoryRoutes.js';
 import toolEquipmentRoutes from './routes/toolEquipmentRoutes.js';
 import financialRoutes from './routes/financialRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
+import groupRoutes from './routes/groupRoutes.js';
 
 const app = express();
 
@@ -59,6 +60,7 @@ app.use('/api/inventory', inventoryRoutes);
 app.use('/api/tools', toolEquipmentRoutes);
 app.use('/api/financial', financialRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/groups', groupRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
