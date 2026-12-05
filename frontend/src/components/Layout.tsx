@@ -65,7 +65,7 @@ export const Layout = ({ children, currentPage, onNavigate }: LayoutProps) => {
               style={{ filter: 'saturate(1.5) brightness(1.1) drop-shadow(0 0 10px rgba(0, 166, 81, 0.2))' }}
             />
             <div>
-              <p className="text-xs text-gray-400 dark:text-gray-400 font-bold uppercase tracking-wider">{profile?.farm_name || 'Your Farm'}</p>
+              <p className="text-xs text-gray-400 dark:text-gray-400 font-bold uppercase tracking-wider">{profile?.farmName || 'Your Farm'}</p>
             </div>
           </div>
 
@@ -104,7 +104,7 @@ export const Layout = ({ children, currentPage, onNavigate }: LayoutProps) => {
                 </div>
                 <div className="flex-1 text-left">
                   <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
-                    {profile?.full_name || 'User'}
+                    {profile?.fullName || profile?.email || 'User'}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{profile?.role || 'Farmer'}</p>
                 </div>

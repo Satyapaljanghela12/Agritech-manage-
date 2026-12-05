@@ -149,7 +149,7 @@ export const requestToJoin = async (req, res) => {
     notify(
       group.createdBy,
       'New join request',
-      `${req.user.fullName} wants to join your group "${group.name}". Open Farmer Groups to approve or decline.`
+      `${req.user.fullName || req.user.email} wants to join your group "${group.name}". Open Farmer Groups to approve or decline.`
     );
 
     res.json({ message: 'Join request sent', groupId: group._id });

@@ -523,7 +523,7 @@ export const FarmerGroups = () => {
                             <div className={`max-w-[75%] ${mine ? 'items-end' : 'items-start'} flex flex-col`}>
                               {!mine && (
                                 <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 ml-1">
-                                  {msg.sender?.fullName || 'Former member'}
+                                  {msg.sender ? msg.sender.fullName || 'Farmer' : 'Former member'}
                                 </span>
                               )}
                               <div

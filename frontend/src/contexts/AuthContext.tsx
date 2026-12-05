@@ -45,6 +45,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
+  // All tabs share one localStorage token. When another tab logs in or out,
+  // reload so this tab doesn't keep showing a different user than the token belongs to.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'token' || e.key === null) {
+        window.location.reload();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const loadProfile = async () => {
     try {
       const profile = await api.getProfile();
